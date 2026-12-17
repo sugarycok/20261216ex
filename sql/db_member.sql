@@ -53,3 +53,28 @@ alter table tbl_mamber change column memAddr memAdd varchar(100);
 
 -- 테이블 삭제
 drop table tbl_mamber;
+
+-- ----------------------------------------------------------------------------------
+create database db_ourmember;
+use db_ourmember;
+
+create table tbl_member(
+	memNo			int				auto_increment,
+    memId			varchar(20)		unique				not null,
+    memPw			varchar(20)		not null,
+    memMail			varchar(50)		not null,		
+    memRegDate		timestamp		default current_timestamp,
+    primary key(memNo)
+);
+
+desc tbl_member;
+
+-- create
+insert into tbl_member(memId, memPw, memMail)
+values('gildong', '1234', 'gildong@gmail.com');
+
+-- read
+select * from tbl_member;
+
+-- delete
+delete from tbl_member where memId = 'gildong';
